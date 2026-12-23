@@ -1,0 +1,18 @@
+node_modules
+out
+.DS_Store
+.env
+
+# generated for Blender (regenerate with tools/export-*.mjs)
+blender/bob.glb
+blender/ep1-animatic.json
+.playwright-mcp
+.claude
+__pycache__
+
+# heavy Blender scenes and simulation caches: kept in the private backup, not in git
+blender/*.blend
+blender/*.blend1
+!blender/bob_rig.blend
+!blender/bob_faces.blend
+blender/cache

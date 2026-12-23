@@ -1,0 +1,130 @@
+{
+  "units": "metres, three.js Y-up (Blender: x, -z, y)",
+  "joints": {
+    "pelvis": {
+      "parent": null,
+      "head": [
+        0,
+        0.985,
+        0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "head": [
+        0,
+        0.985,
+        0
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "head": [
+        0,
+        1.6749999999999998,
+        0.005
+      ],
+      "tail": [
+        0,
+        1.8749999999999998,
+        0.005
+      ]
+    },
+    "thigh.R": {
+      "parent": "pelvis",
+      "head": [
+        0.09,
+        0.9349999999999999,
+        0
+      ]
+    },
+    "shin.R": {
+      "parent": "thigh.R",
+      "head": [
+        0.09,
+        0.49499999999999994,
+        0
+      ]
+    },
+    "foot.R": {
+      "parent": "shin.R",
+      "head": [
+        0.09,
+        0.08999999999999991,
+        0
+      ]
+    },
+    "upperArm.R": {
+      "parent": "torso",
+      "head": [
+        0.2,
+        1.42,
+        -0.01
+      ]
+    },
+    "foreArm.R": {
+      "parent": "upperArm.R",
+      "head": [
+        0.2,
+        1.13,
+        -0.01
+      ]
+    },
+    "hand.R": {
+      "parent": "foreArm.R",
+      "head": [
+        0.2,
+        0.9019999999999999,
+        -0.01
+      ]
+    },
+    "thigh.L": {
+      "parent": "pelvis",
+      "head": [
+        -0.09,
+        0.9349999999999999,
+        0
+      ]
+    },
+    "shin.L": {
+      "parent": "thigh.L",
+      "head": [
+        -0.09,
+        0.49499999999999994,
+        0
+      ]
+    },
+    "foot.L": {
+      "parent": "shin.L",
+      "head": [
+        -0.09,
+        0.08999999999999991,
+        0
+      ]
+    },
+    "upperArm.L": {
+      "parent": "torso",
+      "head": [
+        -0.2,
+        1.42,
+        -0.01
+      ]
+    },
+    "foreArm.L": {
+      "parent": "upperArm.L",
+      "head": [
+        -0.2,
+        1.13,
+        -0.01
+      ]
+    },
+    "hand.L": {
+      "parent": "foreArm.L",
+      "head": [
+        -0.2,
+        0.9019999999999999,
+        -0.01
+      ]
+    }
+  }
+}

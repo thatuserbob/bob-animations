@@ -1,0 +1,2 @@
+MakeHuman base mesh, shape targets, rig and weights (CC0), taken unmodified from the MPFB 2.0.18 extension:
+https://extensions.blender.org/add-ons/mpfb/
