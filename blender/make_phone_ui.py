@@ -5,7 +5,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "textures")
-F = "/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-%s.ttf"
+F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Roboto-%s.ttf")
 W, H = 720, 1540
 GREEN, INK, GREY, RED = (57, 160, 62), (28, 32, 34), (130, 137, 140), (214, 48, 44)
 font = lambda size, w="Bold": ImageFont.truetype(F % w, size)

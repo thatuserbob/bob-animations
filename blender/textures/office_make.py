@@ -5,7 +5,7 @@ import random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SANS, MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+SANS, MONO = (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", n) for n in ("DejaVuSans-Bold.ttf", "DejaVuSansMono.ttf"))
 font = lambda p, s: ImageFont.truetype(p, s)
 save = lambda im, n: im.convert("RGB").save(os.path.join(HERE, f"office_{n}.png"))
 INK = [(196, 134, 192), (86, 156, 214), (78, 201, 176), (220, 220, 170), (156, 220, 254), (206, 145, 120), (106, 153, 85)]

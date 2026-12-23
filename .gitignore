@@ -16,3 +16,6 @@ blender/*.blend1
 !blender/bob_rig.blend
 !blender/bob_faces.blend
 blender/cache
+
+blender/.render.lock
+blender/render.log

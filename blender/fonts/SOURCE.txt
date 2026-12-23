@@ -1,0 +1,2 @@
+Roboto: Google, Apache License 2.0
+DejaVu Sans: Bitstream Vera and DejaVu fonts licence, free to redistribute

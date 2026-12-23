@@ -237,6 +237,12 @@ def sheets(W):
         SHEET[kind] = [im.crop((c % COLS * CW, c // COLS * CH, c % COLS * CW + CW, c // COLS * CH + CH)).resize((CW // small, CH // small), Image.LANCZOS) for c in range(CELLS)]
 
 
+def ready(W):
+    """A worker that did not inherit the drawings loads them itself."""
+    if not SHEET:
+        sheets(W)
+
+
 def draw(im, b, W):
     """One bubble onto the frame, placed to a fraction of a pixel so slow drifts do not tick."""
     w = b["w"] * W
@@ -406,7 +412,8 @@ def main():
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % size, "-r", "30", "-i", "-", "-threads", "3", "-c:v", "libx264", "-crf", "17", "-preset", "medium" if k == 1 else "veryfast",
                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     sheets(size[0])
-    with get_context("fork").Pool(3) as pool:  # workers share the drawings
+    way = os.environ.get("POOL") or ("fork" if sys.platform.startswith("linux") else "spawn")  # Windows and Mac start workers from nothing
+    with get_context(way).Pool(3, initializer=ready, initargs=(size[0],)) as pool:
         for raw in pool.imap(frame, todo, chunksize=2):
             ff.stdin.write(raw)
     ff.stdin.close()
